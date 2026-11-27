@@ -14,74 +14,524 @@ main{max-width:1180px;margin:28px auto;padding:0 20px}.hero{padding:25px;border:
 h1{font-size:28px;margin:0 0 5px}h2{font-size:20px;margin:0 0 14px}h3{margin:0 0 7px;font-size:17px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}.subject{display:flex;align-items:center;gap:12px;cursor:pointer;min-height:105px}.subject .ico{font-size:25px;background:var(--panel2);width:48px;height:48px;display:grid;place-items:center;border-radius:12px}.subject small{color:var(--muted)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}.stat strong{font-size:27px;display:block}.stat span{color:var(--muted);font-size:12px}
-.bar{height:8px;background:#26324b;border-radius:20px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--good)}
+.bar{height:8px;background:#26324b;border-radius:20px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--good);transition:width .3s}
 .topic{padding:13px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.topic:last-child{border:0}
 input,select,textarea{width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:#0d1527;color:var(--text);margin:5px 0 12px}
 label{font-size:13px;color:var(--muted)}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .option{display:block;text-align:left;width:100%;margin:8px 0;padding:12px}.option.selected{border-color:var(--accent);background:#243452}.feedback{padding:12px;border-radius:10px;margin-top:12px;background:var(--panel2)}
-.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:#25324b;color:#cbd8f4}.hidden{display:none!important}
+.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:#25324b;color:#cbd8f4}.pill.good{background:rgba(98,214,165,.15);color:var(--good)}.pill.warn{background:rgba(255,198,109,.15);color:var(--warn)}.hidden{display:none!important}
+.week-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.week-btn{padding:10px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-weight:600}
+.week-btn.active{background:var(--accent);color:#10182a;border-color:var(--accent)}
+.week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
 footer{max-width:1180px;margin:30px auto;padding:0 20px 35px;color:var(--muted);font-size:12px}
 @media(max-width:600px){header{align-items:flex-start;flex-direction:column}.hero{padding:18px}h1{font-size:24px}}
 </style></head>
 <body>
-<header><div><div class="brand">NIVE<span>LAR</span></div><div class="sub">Seu progresso, assunto por assunto.</div></div>
-<nav><button class="active" data-tab="inicio">Início</button><button data-tab="disciplinas">Disciplinas</button><button data-tab="questoes">Questões</button><button data-tab="desempenho">Desempenho</button><button data-tab="cadastro">Adicionar questão</button></nav></header>
+<header>
+  <div><div class="brand">NIVE<span>LAR</span></div><div class="sub">Cronograma semanal • Física, Química e Matemática</div></div>
+  <nav>
+    <button class="active" data-tab="inicio">Início</button>
+    <button data-tab="nivelamento">Nivelamento (Semanas)</button>
+    <button data-tab="disciplinas">Disciplinas</button>
+    <button data-tab="questoes">Questões</button>
+    <button data-tab="desempenho">Desempenho</button>
+    <button data-tab="cadastro">Adicionar questão</button>
+  </nav>
+</header>
+
 <main>
 <section id="inicio">
-<div class="hero"><div class="pill">PLATAFORMA DE ESTUDOS • ITA / IME</div><h1>Construa domínio de verdade.</h1><div class="muted">Resolva questões, acompanhe seu desempenho e descubra quais assuntos merecem atenção.</div></div>
-<div class="stats">
-<div class="card stat"><span>Questões respondidas</span><strong id="total">0</strong></div>
-<div class="card stat"><span>Taxa de acerto</span><strong id="accuracy">—</strong></div>
-<div class="card stat"><span>Assuntos praticados</span><strong id="practiced">0</strong></div>
-<div class="card stat"><span>Questões no banco</span><strong id="banktotal">0</strong></div>
-</div>
-<div class="row"><h2>Suas disciplinas</h2><button class="primary" onclick="tab('disciplinas')">Abrir disciplinas</button></div><div id="homeSubjects" class="grid"></div>
-<div class="card" style="margin-top:16px"><h3>Como funciona o nivelamento?</h3><p class="muted">O nível é estimado por assunto, considerando seus acertos e a dificuldade das questões. É uma estimativa inicial: quanto mais questões variadas você resolver, mais útil fica o indicador.</p></div>
+  <div class="hero">
+    <div class="pill">CRONOGRAMA DE NIVELAMENTO • ITA / IME</div>
+    <h1>Construa base sólida, semana a semana.</h1>
+    <div class="muted">Avance pelos módulos semanais de Matemática, Física e Química, resolva questões por assunto e acompanhe sua evolução.</div>
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="primary" onclick="tab('nivelamento')">Ir para o Nivelamento Semanal</button>
+      <button onclick="tab('questoes')">Abrir Banco de Questões</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="card stat"><span>Questões respondidas</span><strong id="total">0</strong></div>
+    <div class="card stat"><span>Taxa de acerto</span><strong id="accuracy">—</strong></div>
+    <div class="card stat"><span>Assuntos praticados</span><strong id="practiced">0</strong></div>
+    <div class="card stat"><span>Questões no banco</span><strong id="banktotal">0</strong></div>
+  </div>
+
+  <div class="row"><h2>Matérias do Nivelamento</h2><button class="primary" onclick="tab('nivelamento')">Ver cronograma semanal</button></div>
+  <div id="homeSubjects" class="grid"></div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Como funciona o nivelamento semanal?</h3>
+    <p class="muted">Cada semana divide os conteúdos essenciais de Matemática, Física e Química em blocos progressivos. Resolva pelo menos 3 questões de cada assunto da semana para liberar seu indicador de nível (1 a 5) e identificar gargalos antes de avançar.</p>
+  </div>
 </section>
-<section id="disciplinas" class="hidden"><div class="row"><div><h2>Disciplinas</h2><div class="muted">Escolha uma matéria para explorar os assuntos.</div></div></div><div id="subjectGrid" class="grid"></div><div id="subjectDetail" class="card hidden" style="margin-top:18px"></div></section>
-<section id="questoes" class="hidden"><h2>Banco de questões</h2><div class="formgrid">
-<div><label>Disciplina</label><select id="filterSubject"></select></div><div><label>Assunto</label><select id="filterTopic"></select></div><div><label>Dificuldade</label><select id="filterDifficulty"><option value="">Todas</option><option>Fácil</option><option>Médio</option><option>Difícil</option><option>ITA/IME</option></select></div><div><label>Instituição</label><select id="filterInstitution"><option value="">Todas</option><option>Autoral</option><option>ITA</option><option>IME</option><option>EFOMM</option><option>EsPCEx</option></select></div></div><div id="questionList"></div></section>
-<section id="desempenho" class="hidden"><h2>Desempenho por assunto</h2><p class="muted">O nível é calculado a partir das tentativas registradas neste navegador.</p><div id="performance"></div></section>
-<section id="cadastro" class="hidden"><h2>Adicionar questão ao banco</h2><div class="card"><p class="muted">Cadastre questões próprias ou exercícios que você tenha autorização para utilizar. O conteúdo fica salvo neste navegador.</p>
-<form id="addForm"><div class="formgrid"><div><label>Disciplina</label><select id="newSubject" required></select></div><div><label>Assunto</label><input id="newTopic" placeholder="Ex.: Identidades trigonométricas" required></div><div><label>Dificuldade</label><select id="newDifficulty"><option>Fácil</option><option selected>Médio</option><option>Difícil</option><option>ITA/IME</option></select></div><div><label>Instituição</label><select id="newInstitution"><option>Autoral</option><option>ITA</option><option>IME</option><option>EFOMM</option><option>EsPCEx</option></select></div></div>
-<label>Enunciado</label><textarea id="newPrompt" rows="4" placeholder="Digite o enunciado..." required></textarea><div class="formgrid"><div><label>Alternativa A</label><input id="a" required></div><div><label>Alternativa B</label><input id="b" required></div><div><label>Alternativa C</label><input id="c" required></div><div><label>Alternativa D</label><input id="d" required></div></div><div class="formgrid"><div><label>Gabarito</label><select id="newAnswer"><option>A</option><option>B</option><option>C</option><option>D</option></select></div><div><label>Resolução (opcional)</label><input id="newSolution" placeholder="Resumo da resolução"></div></div><button class="primary">Salvar questão</button></form></div></section>
-</main><footer>NIVELAR • Protótipo local. Seus dados ficam armazenados no navegador deste dispositivo. Exporte ou faça backup antes de limpar os dados do navegador.</footer>
+
+<section id="nivelamento" class="hidden">
+  <div class="row" style="margin-bottom:14px">
+    <div>
+      <h2>Nivelamento por Semanas</h2>
+      <div class="muted">Selecione a semana para visualizar os assuntos de Matemática, Física e Química.</div>
+    </div>
+    <div id="weekSummaryPill" class="pill">Semana 1</div>
+  </div>
+
+  <div id="weekTabs" class="week-tabs"></div>
+  <div id="weekHeaderCard" class="card" style="margin-bottom:18px"></div>
+  <div id="weekContent" class="week-grid"></div>
+</section>
+
+<section id="disciplinas" class="hidden">
+  <div class="row"><div><h2>Disciplinas</h2><div class="muted">Explore todos os assuntos organizados por matéria.</div></div></div>
+  <div id="subjectGrid" class="grid"></div>
+  <div id="subjectDetail" class="card hidden" style="margin-top:18px"></div>
+</section>
+
+<section id="questoes" class="hidden">
+  <h2>Banco de questões</h2>
+  <div class="formgrid">
+    <div><label>Semana</label><select id="filterWeek"></select></div>
+    <div><label>Disciplina</label><select id="filterSubject"></select></div>
+    <div><label>Assunto</label><select id="filterTopic"></select></div>
+    <div><label>Dificuldade</label><select id="filterDifficulty"><option value="">Todas</option><option>Fácil</option><option>Médio</option><option>Difícil</option><option>ITA/IME</option></select></div>
+    <div><label>Instituição</label><select id="filterInstitution"><option value="">Todas</option><option>Autoral</option><option>ITA</option><option>IME</option><option>EFOMM</option><option>EsPCEx</option></select></div>
+  </div>
+  <div id="questionList"></div>
+</section>
+
+<section id="desempenho" class="hidden">
+  <h2>Desempenho por assunto</h2>
+  <p class="muted">O nível é calculado a partir das tentativas registradas neste navegador.</p>
+  <div id="performance"></div>
+</section>
+
+<section id="cadastro" class="hidden">
+  <h2>Adicionar questão ao banco</h2>
+  <div class="card">
+    <p class="muted">Cadastre questões próprias ou exercícios de listas. O conteúdo fica salvo neste navegador.</p>
+    <form id="addForm">
+      <div class="formgrid">
+        <div><label>Disciplina</label><select id="newSubject" required></select></div>
+        <div><label>Assunto</label><input id="newTopic" list="topicSuggestions" placeholder="Ex.: Cinemática escalar" required><datalist id="topicSuggestions"></datalist></div>
+        <div><label>Dificuldade</label><select id="newDifficulty"><option>Fácil</option><option selected>Médio</option><option>Difícil</option><option>ITA/IME</option></select></div>
+        <div><label>Instituição</label><select id="newInstitution"><option>Autoral</option><option>ITA</option><option>IME</option><option>EFOMM</option><option>EsPCEx</option></select></div>
+      </div>
+      <label>Enunciado</label><textarea id="newPrompt" rows="4" placeholder="Digite o enunciado..." required></textarea>
+      <div class="formgrid">
+        <div><label>Alternativa A</label><input id="a" required></div>
+        <div><label>Alternativa B</label><input id="b" required></div>
+        <div><label>Alternativa C</label><input id="c" required></div>
+        <div><label>Alternativa D</label><input id="d" required></div>
+      </div>
+      <div class="formgrid">
+        <div><label>Gabarito</label><select id="newAnswer"><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+        <div><label>Resolução (opcional)</label><input id="newSolution" placeholder="Resumo da resolução"></div>
+      </div>
+      <button class="primary">Salvar questão</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>NIVELAR • Protótipo local. Seus dados ficam armazenados no navegador deste dispositivo.</footer>
+
 <script>
-const subjects=[
-{name:"Matemática",icon:"∑",topics:["Álgebra","Funções","Trigonometria","Geometria plana","Geometria espacial","Geometria analítica","Progressões","Análise combinatória","Probabilidade","Logaritmos","Polinômios"]},
-{name:"Física",icon:"⚙",topics:["Cinemática","Dinâmica","Estática","Gravitação","Trabalho e energia","Quantidade de movimento","Hidrostática","Termologia","Ondulatória","Óptica","Eletricidade","Magnetismo"]},
-{name:"Química",icon:"⚗",topics:["Estequiometria","Estrutura atômica","Tabela periódica","Ligações químicas","Soluções","Termoquímica","Cinética química","Equilíbrio químico","Eletroquímica","Química orgânica"]},
-{name:"Português",icon:"文",topics:["Interpretação de texto","Gramática","Sintaxe","Morfologia","Pontuação","Redação"]},
-{name:"Inglês",icon:"A",topics:["Reading","Grammar","Vocabulary","Text comprehension"]},
-{name:"História",icon:"⌂",topics:["História do Brasil","História geral","Idade Moderna","Idade Contemporânea"]},
-{name:"Geografia",icon:"◎",topics:["Geografia física","Geografia humana","Geopolítica","Cartografia","Brasil"]},
-{name:"Literatura",icon:"▤",topics:["Escolas literárias","Gêneros literários","Interpretação literária"]}
+// =========================================================================
+// CRONOGRAMA DE NIVELAMENTO (Você pode editar ou adicionar mais semanas aqui!)
+// =========================================================================
+const weeksPlan = [
+  {
+    week: 1,
+    title: "Semana 1 • Fundamentos e Base Algébrica",
+    goal: "Dominar manipulação algébrica básica, vetores/cinemática inicial e estrutura da matéria.",
+    subjects: {
+      "Matemática": ["Conjuntos e Conjuntos Numéricos", "Potenciação e Radiciação", "Produtos Notáveis e Fatoração", "Equações de 1º e 2º Grau"],
+      "Física": ["Grandezas Físicas e Unidades (SI)", "Vetores e Operações Vetoriais", "Cinemática Escalar (MU e MUV)"],
+      "Química": ["Matéria, Substâncias e Misturas", "Modelos Atômicos", "Estrutura Atômica (Z, A, Íons e Isótopos)"]
+    }
+  },
+  {
+    week: 2,
+    title: "Semana 2 • Funções, Movimentos e Tabela Periódica",
+    goal: "Consolidar análise gráfica de funções, lançamentos e propriedades periódicas.",
+    subjects: {
+      "Matemática": ["Funções: Domínio e Imagem", "Função Afim", "Função Quadrática", "Inequações"],
+      "Física": ["Queda Livre e Lançamento Vertical", "Lançamento Horizontal e Oblíquo", "Movimento Circular Uniforme (MCU)"],
+      "Química": ["Distribuição Eletrônica (Linus Pauling)", "Tabela Periódica", "Propriedades Periódicas"]
+    }
+  },
+  {
+    week: 3,
+    title: "Semana 3 • Exponencial, Logaritmos, Dinâmica e Ligações",
+    goal: "Aplicar propriedades logarítmicas, Leis de Newton e ligações interatômicas.",
+    subjects: {
+      "Matemática": ["Função Modular", "Equação e Função Exponencial", "Logaritmos e Propriedades"],
+      "Física": ["Leis de Newton", "Força Peso, Normal, Tração e Elástica", "Força de Atrito e Plano Inclinado"],
+      "Química": ["Ligação Iônica e Metálica", "Ligação Covalente e Geometria Molecular", "Polaridade e Forças Intermoleculares"]
+    }
+  },
+  {
+    week: 4,
+    title: "Semana 4 • Trigonometria, Energia e Funções Inorgânicas",
+    goal: "Resolver identidades trigonométricas, conservação de energia e reações inorgânicas.",
+    subjects: {
+      "Matemática": ["Trigonometria no Triângulo Retângulo", "Ciclo Trigonométrico", "Identidades Trigonométricas"],
+      "Física": ["Dinâmica do Movimento Circular", "Trabalho e Potência", "Energia Mecânica e Conservação"],
+      "Química": ["Ácidos e Bases", "Sais e Óxidos", "Reações Inorgânicas e Balanceamento"]
+    }
+  },
+  {
+    week: 5,
+    title: "Semana 5 • Sequências, Impulso e Estequiometria",
+    goal: "Avançar em progressões, colisões mecânicas e cálculos estequiométricos.",
+    subjects: {
+      "Matemática": ["Progressão Aritmética (PA)", "Progressão Geométrica (PG)", "Polinômios"],
+      "Física": ["Impulso e Quantidade de Movimento", "Colisões Mecânicas", "Estática do Ponto e do Corpo Extenso"],
+      "Química": ["Leis Ponderais e Massa Molar", "Cálculo Estequiométrico Básico", "Reagente Limitante, Excesso e Rendimento"]
+    }
+  },
+  {
+    week: 6,
+    title: "Semana 6 • Geometria Plana, Hidrostática e Soluções",
+    goal: "Integrar teoremas geométricos, pressão em fluidos e concentração de soluções.",
+    subjects: {
+      "Matemática": ["Triângulos e Semelhança", "Polígonos e Circunferência", "Áreas de Figuras Planas"],
+      "Física": ["Gravitação Universal", "Hidrostática (Stevin, Pascal e Arquimedes)", "Termometria e Dilatação Térmica"],
+      "Química": ["Estudo dos Gases", "Soluções e Concentrações", "Diluição e Mistura de Soluções"]
+    }
+  }
 ];
-const demo=[
-{subject:"Matemática",topic:"Trigonometria",difficulty:"Fácil",institution:"Autoral",prompt:"Qual é o valor de sen²(x) + cos²(x), para qualquer número real x?",opts:["0","1","2","Depende de x"],answer:"B",solution:"É a identidade fundamental da trigonometria: sen²(x) + cos²(x) = 1."},
-{subject:"Matemática",topic:"Funções",difficulty:"Médio",institution:"Autoral",prompt:"Uma função afim é dada por f(x) = 3x − 6. Qual é sua raiz?",opts:["−3","−2","2","6"],answer:"C",solution:"Faça 3x − 6 = 0. Logo, x = 2."},
-{subject:"Física",topic:"Cinemática",difficulty:"Fácil",institution:"Autoral",prompt:"Um móvel percorre 100 m em 20 s, com velocidade escalar constante. Qual é sua velocidade?",opts:["2 m/s","5 m/s","10 m/s","20 m/s"],answer:"B",solution:"v = Δs/Δt = 100/20 = 5 m/s."},
-{subject:"Física",topic:"Dinâmica",difficulty:"Médio",institution:"Autoral",prompt:"Uma força resultante de 12 N atua sobre um corpo de massa 3 kg. Qual é o módulo da aceleração?",opts:["3 m/s²","4 m/s²","9 m/s²","36 m/s²"],answer:"B",solution:"Pela segunda lei de Newton, F = ma. Portanto, a = 12/3 = 4 m/s²."},
-{subject:"Química",topic:"Estequiometria",difficulty:"Fácil",institution:"Autoral",prompt:"Na reação 2 H₂ + O₂ → 2 H₂O, quantos mols de água são formados a partir de 2 mols de H₂, com O₂ em excesso?",opts:["1 mol","2 mols","3 mols","4 mols"],answer:"B",solution:"A proporção H₂:H₂O é 2:2, portanto 2 mols de H₂ formam 2 mols de H₂O."}
+
+// Gera automaticamente a lista de matérias e assuntos a partir do cronograma semanal
+const subjectIcons = { "Matemática": "∑", "Física": "⚙", "Química": "⚗" };
+const subjects = ["Matemática", "Física", "Química"].map(name => {
+  const topics = [];
+  weeksPlan.forEach(w => {
+    (w.subjects[name] || []).forEach(t => {
+      if (!topics.includes(t)) topics.push(t);
+    });
+  });
+  return { name, icon: subjectIcons[name], topics };
+});
+
+// Descobre a qual semana um assunto pertence
+function getWeekForTopic(subject, topic) {
+  const found = weeksPlan.find(w => (w.subjects[subject] || []).includes(topic));
+  return found ? found.week : null;
+}
+
+const demo = [
+  {subject:"Matemática",topic:"Produtos Notáveis e Fatoração",difficulty:"Fácil",institution:"Autoral",prompt:"Se a + b = 7 e a·b = 10, qual é o valor de a² + b²?",opts:["19","29","39","49"],answer:"B",solution:"(a + b)² = a² + 2ab + b² → 49 = a² + b² + 20 → a² + b² = 29."},
+  {subject:"Matemática",topic:"Funções: Domínio e Imagem",difficulty:"Médio",institution:"Autoral",prompt:"Qual é a soma dos números inteiros que pertencem ao domínio de f(x) = √(10 − x) + 3x / √(x − 3)?",opts:["39","42","49","52"],answer:"C",solution:"10 − x ≥ 0 (x ≤ 10) e x − 3 > 0 (x > 3). Inteiros: 4, 5, 6, 7, 8, 9, 10. Soma = 49."},
+  {subject:"Matemática",topic:"Logaritmos e Propriedades",difficulty:"Médio",institution:"Autoral",prompt:"Adotando log(2) = 0,3, qual é o valor aproximado de log(12,5)?",opts:["0,9","1,1","1,3","1,4"],answer:"B",solution:"12,5 = 100/8 = 10² / 2³. Logo, log(12,5) = 2·log(10) − 3·log(2) = 2 − 0,9 = 1,1."},
+  {subject:"Matemática",topic:"Identidades Trigonométricas",difficulty:"Fácil",institution:"Autoral",prompt:"Qual é o valor de sen²(x) + cos²(x), para qualquer número real x?",opts:["0","1","2","Depende de x"],answer:"B",solution:"É a identidade fundamental da trigonometria: sen²(x) + cos²(x) = 1."},
+  {subject:"Física",topic:"Cinemática Escalar (MU e MUV)",difficulty:"Fácil",institution:"Autoral",prompt:"Um móvel percorre 100 m em 20 s, com velocidade escalar constante. Qual é sua velocidade?",opts:["2 m/s","5 m/s","10 m/s","20 m/s"],answer:"B",solution:"v = Δs/Δt = 100/20 = 5 m/s."},
+  {subject:"Física",topic:"Leis de Newton",difficulty:"Médio",institution:"Autoral",prompt:"Uma força resultante de 12 N atua sobre um corpo de massa 3 kg. Qual é o módulo da aceleração?",opts:["3 m/s²","4 m/s²","9 m/s²","36 m/s²"],answer:"B",solution:"Pela segunda lei de Newton, F = ma. Portanto, a = 12/3 = 4 m/s²."},
+  {subject:"Química",topic:"Cálculo Estequiométrico Básico",difficulty:"Fácil",institution:"Autoral",prompt:"Na reação 2 H₂ + O₂ → 2 H₂O, quantos mols de água são formados a partir de 2 mols de H₂, com O₂ em excesso?",opts:["1 mol","2 mols","3 mols","4 mols"],answer:"B",solution:"A proporção H₂:H₂O é 2:2, portanto 2 mols de H₂ formam 2 mols de H₂O."}
 ];
-let questions=JSON.parse(localStorage.getItem("nivelar_questions")||"null")||demo;
-let attempts=JSON.parse(localStorage.getItem("nivelar_attempts")||"[]");
-let activeQuestion=null,selected=null;
-const $=id=>document.getElementById(id);
-function save(){localStorage.setItem("nivelar_questions",JSON.stringify(questions));localStorage.setItem("nivelar_attempts",JSON.stringify(attempts))}
-function tab(name){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));$(name).classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));if(name==="questoes")renderQuestions();if(name==="desempenho")renderPerformance();window.scrollTo(0,0)}
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
-function levelFor(topic,subject){let arr=attempts.filter(a=>a.topic===topic&&a.subject===subject);if(arr.length<3)return {n:"Em avaliação",p:0,acc:arr.length?Math.round(arr.filter(x=>x.correct).length/arr.length*100):0};let weighted=arr.reduce((s,a)=>s+(a.correct?({Fácil:1,Médio:2,Difícil:3,"ITA/IME":4}[a.difficulty]||1):0),0)/arr.length;let n=Math.max(1,Math.min(5,Math.round(weighted*1.25)));return {n,p:Math.round(arr.filter(x=>x.correct).length/arr.length*100),acc:Math.round(arr.filter(x=>x.correct).length/arr.length*100)}}
-function subjectCard(s){let count=questions.filter(q=>q.subject===s.name).length;return `<div class="card subject" onclick="showSubject('${s.name}')"><div class="ico">${s.icon}</div><div><h3>${s.name}</h3><small>${s.topics.length} assuntos • ${count} questões</small></div></div>`}
-function renderHome(){ $("homeSubjects").innerHTML=subjects.slice(0,6).map(subjectCard).join("");$("subjectGrid").innerHTML=subjects.map(subjectCard).join("");$("total").textContent=attempts.length;$("accuracy").textContent=attempts.length?Math.round(attempts.filter(a=>a.correct).length/attempts.length*100)+"%":"—";$("practiced").textContent=new Set(attempts.map(a=>a.subject+"|"+a.topic)).size;$("banktotal").textContent=questions.length}
-function showSubject(name){let s=subjects.find(x=>x.name===name);$("subjectDetail").classList.remove("hidden");$("subjectDetail").innerHTML=`<div class="row"><div><h2>${s.name}</h2><div class="muted">Selecione um assunto para praticar.</div></div><button onclick="document.getElementById('subjectDetail').classList.add('hidden')">Fechar</button></div>`+s.topics.map(t=>{let l=levelFor(t,name),n=questions.filter(q=>q.subject===name&&q.topic===t).length;return `<div class="topic"><div><b>${t}</b><div class="muted" style="font-size:12px">${n} questão(ões) • ${l.n==="Em avaliação"?"Ainda sem dados":`Nível ${l.n} • ${l.acc}% de acerto`}</div></div><button onclick="practice('${name}','${t}')">Praticar</button></div>`}).join("");$("subjectDetail").scrollIntoView({behavior:"smooth",block:"start"})}
-function fillSelects(){["filterSubject","newSubject"].forEach(id=>$(id).innerHTML=subjects.map(s=>`<option>${s.name}</option>`).join(""));updateTopicFilter();$("filterSubject").onchange=updateTopicFilter;["filterTopic","filterDifficulty","filterInstitution"].forEach(id=>$(id).onchange=renderQuestions)}
-function updateTopicFilter(){let s=$("filterSubject").value;let topics=[...new Set(questions.filter(q=>q.subject===s).map(q=>q.topic))];$("filterTopic").innerHTML='<option value="">Todos</option>'+topics.map(t=>`<option>${t}</option>`).join("");renderQuestions()}
-function renderQuestions(){let s=$("filterSubject").value,t=$("filterTopic").value,d=$("filterDifficulty").value,i=$("filterInstitution").value;let list=questions.map((q,index)=>({...q,index})).filter(q=>(!s||q.subject===s)&&(!t||q.topic===t)&&(!d||q.difficulty===d)&&(!i||q.institution===i));$("questionList").innerHTML=list.length?list.map(q=>`<div class="card" style="margin:12px 0"><div class="row"><span class="pill">${q.subject} • ${q.topic}</span><span class="muted" style="font-size:12px">${q.institution} • ${q.difficulty}</span></div><h3 style="margin-top:12px">${q.prompt}</h3><button class="primary" onclick="openQuestion(${q.index})">Resolver questão</button></div>`).join(""):'<div class="card muted">Nenhuma questão encontrada com esses filtros. Você pode adicionar questões ao banco.</div>'}
-function openQuestion(index){activeQuestion=questions[index];selected=null;let q=activeQuestion;let box=document.createElement("div");box.className="card";box.id="solveBox";box.style.margin="14px 0";box.innerHTML=`<div class="row"><span class="pill">${q.subject} • ${q.topic}</span><span class="muted">${q.difficulty}</span></div><h3 style="margin-top:12px">${q.prompt}</h3>${q.opts.map((o,i)=>`<button class="option" data-opt="${"ABCD"[i]}">${"ABCD"[i]}) ${o}</button>`).join("")}<button class="primary" id="submitAnswer" disabled>Confirmar resposta</button><div id="answerFeedback"></div>`;$("questionList").prepend(box);box.querySelectorAll(".option").forEach(b=>b.onclick=()=>{selected=b.dataset.opt;box.querySelectorAll(".option").forEach(x=>x.classList.toggle("selected",x===b));$("submitAnswer").disabled=false});$("submitAnswer").onclick=()=>submit(q,box);box.scrollIntoView({behavior:"smooth"})}
-function submit(q,box){let correct=selected===q.answer;attempts.push({subject:q.subject,topic:q.topic,difficulty:q.difficulty,correct,date:Date.now()});save();$("answerFeedback").innerHTML=`<div class="feedback"><b style="color:${correct?'var(--good)':'var(--warn)'}">${correct?'Resposta correta!':'Não foi dessa vez.'}</b><div>Gabarito: ${q.answer}</div><p>${q.solution||'Sem resolução cadastrada.'}</p><button onclick="this.parentElement.parentElement.remove();renderHome()">Continuar</button></div>`;$("submitAnswer").disabled=true;renderHome()}
-function practice(subject,topic){tab("questoes");$("filterSubject").value=subject;updateTopicFilter();$("filterTopic").value=topic;renderQuestions();let q=questions.findIndex(x=>x.subject===subject&&x.topic===topic);if(q>=0)openQuestion(q);else $("questionList").innerHTML='<div class="card">Ainda não há questões cadastradas para este assunto. Use “Adicionar questão” para começar a montar o banco.</div>'}
-function renderPerformance(){let rows=[];subjects.forEach(s=>s.topics.forEach(t=>{let a=attempts.filter(x=>x.subject===s.name&&x.topic===t);if(a.length){let l=levelFor(t,s.name);rows.push({s:s.name,t,n:l.n,acc:l.acc,count:a.length})}}));$("performance").innerHTML=rows.length?rows.map(r=>`<div class="card" style="margin:10px 0"><div class="row"><div><b>${r.s} • ${r.t}</b><div class="muted" style="font-size:12px">${r.count} tentativas • ${r.acc}% de acerto</div></div><span class="pill">${r.n==="Em avaliação"?"Em avaliação":"Nível "+r.n}</span></div><div class="bar"><i style="width:${r.acc}%"></i></div></div>`).join(""):'<div class="card muted">Você ainda não respondeu questões. Seu histórico aparecerá aqui.</div>'}
-$("addForm").onsubmit=e=>{e.preventDefault();let s=$("newSubject").value;questions.push({subject:s,topic:$("newTopic").value.trim(),difficulty:$("newDifficulty").value,institution:$("newInstitution").value,prompt:$("newPrompt").value.trim(),opts:[$("a").value,$("b").value,$("c").value,$("d").value],answer:$("newAnswer").value,solution:$("newSolution").value.trim()});save();e.target.reset();renderHome();alert("Questão adicionada ao banco!");tab("questoes")};
-fillSelects();renderHome();
-</script></body></html>
+
+let questions = JSON.parse(localStorage.getItem("nivelar_questions") || "null") || demo;
+let attempts = JSON.parse(localStorage.getItem("nivelar_attempts") || "[]");
+let activeQuestion = null, selected = null, currentWeek = 1;
+
+const $ = id => document.getElementById(id);
+
+function save() {
+  localStorage.setItem("nivelar_questions", JSON.stringify(questions));
+  localStorage.setItem("nivelar_attempts", JSON.stringify(attempts));
+}
+
+function tab(name) {
+  document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));
+  $(name).classList.remove("hidden");
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+  if (name === "nivelamento") renderWeekView(currentWeek);
+  if (name === "questoes") renderQuestions();
+  if (name === "desempenho") renderPerformance();
+  window.scrollTo(0, 0);
+}
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => tab(b.dataset.tab));
+
+function levelFor(topic, subject) {
+  let arr = attempts.filter(a => a.topic === topic && a.subject === subject);
+  if (arr.length < 3) {
+    return {
+      n: "Em avaliação",
+      p: 0,
+      acc: arr.length ? Math.round(arr.filter(x => x.correct).length / arr.length * 100) : 0,
+      count: arr.length
+    };
+  }
+  let weighted = arr.reduce((s, a) => s + (a.correct ? ({Fácil:1, Médio:2, Difícil:3, "ITA/IME":4}[a.difficulty] || 1) : 0), 0) / arr.length;
+  let n = Math.max(1, Math.min(5, Math.round(weighted * 1.25)));
+  let acc = Math.round(arr.filter(x => x.correct).length / arr.length * 100);
+  return { n, p: acc, acc, count: arr.length };
+}
+
+function subjectCard(s) {
+  let count = questions.filter(q => q.subject === s.name).length;
+  return `<div class="card subject" onclick="showSubject('${s.name}')">
+    <div class="ico">${s.icon}</div>
+    <div><h3>${s.name}</h3><small>${s.topics.length} assuntos • ${count} questões</small></div>
+  </div>`;
+}
+
+function renderHome() {
+  $("homeSubjects").innerHTML = subjects.map(subjectCard).join("");
+  $("subjectGrid").innerHTML = subjects.map(subjectCard).join("");
+  $("total").textContent = attempts.length;
+  $("accuracy").textContent = attempts.length ? Math.round(attempts.filter(a => a.correct).length / attempts.length * 100) + "%" : "—";
+  $("practiced").textContent = new Set(attempts.map(a => a.subject + "|" + a.topic)).size;
+  $("banktotal").textContent = questions.length;
+}
+
+// =========================================================================
+// RENDERIZAÇÃO DO NIVELAMENTO POR SEMANAS
+// =========================================================================
+function renderWeekView(weekNum) {
+  currentWeek = weekNum;
+  const plan = weeksPlan.find(w => w.week === weekNum) || weeksPlan[0];
+
+  // Botões das semanas
+  $("weekTabs").innerHTML = weeksPlan.map(w => {
+    const allTopics = Object.entries(w.subjects).flatMap(([subj, tops]) => tops.map(t => ({ subj, t })));
+    const doneTopics = allTopics.filter(item => attempts.some(a => a.subject === item.subj && a.topic === item.t)).length;
+    const isDone = doneTopics === allTopics.length && allTopics.length > 0;
+    return `<button class="week-btn ${w.week === weekNum ? 'active' : ''}" onclick="renderWeekView(${w.week})">
+      Semana ${w.week} ${isDone ? '✓' : ''}
+    </button>`;
+  }).join("");
+
+  // Cálculo de progresso geral da semana
+  let totalTopics = 0, practicedTopics = 0, weekAttempts = 0, weekCorrect = 0;
+  Object.entries(plan.subjects).forEach(([subj, tops]) => {
+    tops.forEach(t => {
+      totalTopics++;
+      const arr = attempts.filter(a => a.subject === subj && a.topic === t);
+      if (arr.length > 0) practicedTopics++;
+      weekAttempts += arr.length;
+      weekCorrect += arr.filter(a => a.correct).length;
+    });
+  });
+  const pct = totalTopics ? Math.round((practicedTopics / totalTopics) * 100) : 0;
+  const weekAcc = weekAttempts ? Math.round((weekCorrect / weekAttempts) * 100) + "%" : "—";
+
+  $("weekSummaryPill").textContent = `Semana ${plan.week} • ${practicedTopics}/${totalTopics} assuntos iniciados`;
+  $("weekHeaderCard").innerHTML = `
+    <div class="row">
+      <div>
+        <h3>${plan.title}</h3>
+        <div class="muted">${plan.goal}</div>
+      </div>
+      <div style="text-align:right">
+        <span class="pill ${pct === 100 ? 'good' : ''}">Progresso: ${pct}%</span>
+        <span class="pill">Acerto na semana: ${weekAcc}</span>
+      </div>
+    </div>
+    <div class="bar" style="margin-top:12px"><i style="width:${pct}%"></i></div>
+  `;
+
+  // Cards por disciplina dentro da semana
+  $("weekContent").innerHTML = ["Matemática", "Física", "Química"].map(subj => {
+    const tops = plan.subjects[subj] || [];
+    const icon = subjectIcons[subj];
+    const topicsHtml = tops.map(t => {
+      const l = levelFor(t, subj);
+      const qCount = questions.filter(q => q.subject === subj && q.topic === t).length;
+      const badge = l.n === "Em avaliação"
+        ? (l.count > 0 ? `<span class="pill warn">${l.count}/3 feitas • ${l.acc}%</span>` : `<span class="pill">Não iniciado</span>`)
+        : `<span class="pill good">Nível ${l.n} • ${l.acc}%</span>`;
+
+      return `<div class="topic">
+        <div>
+          <b>${t}</b>
+          <div style="margin-top:4px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            ${badge}
+            <span class="muted" style="font-size:12px">${qCount} questão(ões)</span>
+          </div>
+        </div>
+        <button onclick="practice('${subj}','${t}')">Praticar</button>
+      </div>`;
+    }).join("");
+
+    return `<div class="card">
+      <div class="row" style="margin-bottom:8px">
+        <h3>${icon} ${subj}</h3>
+        <span class="muted" style="font-size:12px">${tops.length} assuntos</span>
+      </div>
+      ${topicsHtml}
+    </div>`;
+  }).join("");
+}
+
+function showSubject(name) {
+  let s = subjects.find(x => x.name === name);
+  $("subjectDetail").classList.remove("hidden");
+  $("subjectDetail").innerHTML = `<div class="row">
+    <div><h2>${s.name}</h2><div class="muted">Selecione um assunto para praticar.</div></div>
+    <button onclick="document.getElementById('subjectDetail').classList.add('hidden')">Fechar</button>
+  </div>` + s.topics.map(t => {
+    let l = levelFor(t, name);
+    let n = questions.filter(q => q.subject === name && q.topic === t).length;
+    let wk = getWeekForTopic(name, t);
+    return `<div class="topic">
+      <div>
+        <b>${t}</b> ${wk ? `<span class="pill">Semana ${wk}</span>` : ''}
+        <div class="muted" style="font-size:12px">${n} questão(ões) • ${l.n === "Em avaliação" ? "Ainda sem dados suficientes" : `Nível ${l.n} • ${l.acc}% de acerto`}</div>
+      </div>
+      <button onclick="practice('${name}','${t}')">Praticar</button>
+    </div>`;
+  }).join("");
+  $("subjectDetail").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function fillSelects() {
+  $("filterWeek").innerHTML = '<option value="">Todas as semanas</option>' + weeksPlan.map(w => `<option value="${w.week}">Semana ${w.week}</option>`).join("");
+  ["filterSubject", "newSubject"].forEach(id => $(id).innerHTML = subjects.map(s => `<option>${s.name}</option>`).join(""));
+  updateTopicFilter();
+  updateTopicSuggestions();
+  $("filterSubject").onchange = updateTopicFilter;
+  $("newSubject").onchange = updateTopicSuggestions;
+  ["filterWeek", "filterTopic", "filterDifficulty", "filterInstitution"].forEach(id => $(id).onchange = renderQuestions);
+}
+
+function updateTopicSuggestions() {
+  let s = $("newSubject").value;
+  let subjObj = subjects.find(x => x.name === s);
+  $("topicSuggestions").innerHTML = (subjObj ? subjObj.topics : []).map(t => `<option value="${t}">`).join("");
+}
+
+function updateTopicFilter() {
+  let s = $("filterSubject").value;
+  let subjObj = subjects.find(x => x.name === s);
+  let fromPlan = subjObj ? subjObj.topics : [];
+  let fromBank = questions.filter(q => q.subject === s).map(q => q.topic);
+  let topics = [...new Set([...fromPlan, ...fromBank])];
+  $("filterTopic").innerHTML = '<option value="">Todos</option>' + topics.map(t => `<option>${t}</option>`).join("");
+  renderQuestions();
+}
+
+function renderQuestions() {
+  let w = $("filterWeek").value, s = $("filterSubject").value, t = $("filterTopic").value, d = $("filterDifficulty").value, i = $("filterInstitution").value;
+  let list = questions.map((q, index) => ({...q, index, week: q.week || getWeekForTopic(q.subject, q.topic)})).filter(q =>
+    (!w || String(q.week) === w) &&
+    (!s || q.subject === s) &&
+    (!t || q.topic === t) &&
+    (!d || q.difficulty === d) &&
+    (!i || q.institution === i)
+  );
+  $("questionList").innerHTML = list.length ? list.map(q => `<div class="card" style="margin:12px 0">
+    <div class="row">
+      <div>
+        ${q.week ? `<span class="pill">Semana ${q.week}</span>` : ''}
+        <span class="pill">${q.subject} • ${q.topic}</span>
+      </div>
+      <span class="muted" style="font-size:12px">${q.institution} • ${q.difficulty}</span>
+    </div>
+    <h3 style="margin-top:12px">${q.prompt}</h3>
+    <button class="primary" onclick="openQuestion(${q.index})">Resolver questão</button>
+  </div>`).join("") : '<div class="card muted">Nenhuma questão encontrada com esses filtros. Você pode adicionar questões ao banco.</div>';
+}
+
+function openQuestion(index) {
+  activeQuestion = questions[index];
+  selected = null;
+  let q = activeQuestion;
+  let box = document.createElement("div");
+  box.className = "card";
+  box.id = "solveBox";
+  box.style.margin = "14px 0";
+  box.innerHTML = `<div class="row"><span class="pill">${q.subject} • ${q.topic}</span><span class="muted">${q.difficulty}</span></div>
+    <h3 style="margin-top:12px">${q.prompt}</h3>
+    ${q.opts.map((o, i) => `<button class="option" data-opt="${"ABCD"[i]}">${"ABCD"[i]}) ${o}</button>`).join("")}
+    <button class="primary" id="submitAnswer" disabled>Confirmar resposta</button>
+    <div id="answerFeedback"></div>`;
+  $("questionList").prepend(box);
+  box.querySelectorAll(".option").forEach(b => b.onclick = () => {
+    selected = b.dataset.opt;
+    box.querySelectorAll(".option").forEach(x => x.classList.toggle("selected", x === b));
+    $("submitAnswer").disabled = false;
+  });
+  $("submitAnswer").onclick = () => submit(q, box);
+  box.scrollIntoView({behavior:"smooth"});
+}
+
+function submit(q, box) {
+  let correct = selected === q.answer;
+  attempts.push({subject: q.subject, topic: q.topic, difficulty: q.difficulty, correct, date: Date.now()});
+  save();
+  $("answerFeedback").innerHTML = `<div class="feedback">
+    <b style="color:${correct ? 'var(--good)' : 'var(--warn)'}">${correct ? 'Resposta correta!' : 'Não foi dessa vez.'}</b>
+    <div>Gabarito: ${q.answer}</div>
+    <p>${q.solution || 'Sem resolução cadastrada.'}</p>
+    <button onclick="this.parentElement.parentElement.remove();renderHome()">Continuar</button>
+  </div>`;
+  $("submitAnswer").disabled = true;
+  renderHome();
+}
+
+function practice(subject, topic) {
+  tab("questoes");
+  $("filterWeek").value = "";
+  $("filterSubject").value = subject;
+  updateTopicFilter();
+  $("filterTopic").value = topic;
+  renderQuestions();
+  let q = questions.findIndex(x => x.subject === subject && x.topic === topic);
+  if (q >= 0) openQuestion(q);
+  else $("questionList").innerHTML = `<div class="card">
+    <p>Ainda não há questões cadastradas para <b>${topic}</b> (${subject}).</p>
+    <button class="primary" onclick="tab('cadastro');$('newSubject').value='${subject}';updateTopicSuggestions();$('newTopic').value='${topic}'">Cadastrar questão agora</button>
+  </div>`;
+}
+
+function renderPerformance() {
+  let rows = [];
+  subjects.forEach(s => s.topics.forEach(t => {
+    let a = attempts.filter(x => x.subject === s.name && x.topic === t);
+    if (a.length) {
+      let l = levelFor(t, s.name);
+      rows.push({s: s.name, t, n: l.n, acc: l.acc, count: a.length, wk: getWeekForTopic(s.name, t)});
+    }
+  }));
+  $("performance").innerHTML = rows.length ? rows.map(r => `<div class="card" style="margin:10px 0">
+    <div class="row">
+      <div>
+        ${r.wk ? `<span class="pill">Semana ${r.wk}</span>` : ''} <b>${r.s} • ${r.t}</b>
+        <div class="muted" style="font-size:12px">${r.count} tentativas • ${r.acc}% de acerto</div>
+      </div>
+      <span class="pill">${r.n === "Em avaliação" ? "Em avaliação" : "Nível " + r.n}</span>
+    </div>
+    <div class="bar"><i style="width:${r.acc}%"></i></div>
+  </div>`).join("") : '<div class="card muted">Você ainda não respondeu questões. Seu histórico aparecerá aqui.</div>';
+}
+
+$("addForm").onsubmit = e => {
+  e.preventDefault();
+  let s = $("newSubject").value;
+  let t = $("newTopic").value.trim();
+  questions.push({
+    subject: s,
+    topic: t,
+    week: getWeekForTopic(s, t),
+    difficulty: $("newDifficulty").value,
+    institution: $("newInstitution").value,
+    prompt: $("newPrompt").value.trim(),
+    opts: [$("a").value, $("b").value, $("c").value, $("d").value],
+    answer: $("newAnswer").value,
+    solution: $("newSolution").value.trim()
+  });
+  save();
+  e.target.reset();
+  renderHome();
+  alert("Questão adicionada ao banco!");
+  tab("questoes");
+};
+
+fillSelects();
+renderHome();
+</script>
+</body>
+</html>
