@@ -755,7 +755,8 @@ renderHome();
 // Se você subir os arquivos "banco-*.html" na MESMA pasta do index.html (sem a pasta "bancos"),
 // troque PASTA_BANCOS por "".
 // =========================================================================
-const PASTA_BANCOS = "bancos/";
+// O site procura os arquivos "banco-*.html" sozinho: primeiro na pasta "bancos/", depois na mesma pasta do index.html.
+const PASTAS_POSSIVEIS = ["bancos/", "", "banco/", "Bancos/", "bancos/bancos/"];
 const BANCOS_LISTA = ["mecanica-basico-1", "cinematica-1", "trigonometria-1", "funcoes-elementares-1", "logaritmos-1", "exponencial-1", "geometria-analitica-1", "mecanica-ampliado-1", "mecanica-ampliado-2", "mecanica-ampliado-3", "pa-pg-1", "polinomios-1", "dinamica-1", "dinamica-2", "dinamica-3", "funcoes-1", "funcoes-2", "gravitacao-1", "gravitacao-2", "mhs-1", "mhs-2", "qml-1", "qml-2"];
 const recebidos = {};
 let iniciado = false;
@@ -780,13 +781,32 @@ window.addEventListener("message", e => {
   if (Object.keys(recebidos).length === BANCOS_LISTA.length) iniciar();
 });
 document.getElementById("carregandoT").textContent = BANCOS_LISTA.length;
-BANCOS_LISTA.forEach(n => {
+function abrirBanco(pasta, n) {
   const f = document.createElement("iframe");
   f.style.display = "none";
-  f.src = PASTA_BANCOS + "banco-" + n + ".html";
+  f.src = pasta + "banco-" + n + ".html";
   document.body.appendChild(f);
+}
+async function acharPasta() {
+  // testa onde está o primeiro arquivo (em servidor web); em file:// o teste não funciona e usa "bancos/"
+  for (const pasta of PASTAS_POSSIVEIS) {
+    try {
+      const r = await fetch(pasta + "banco-" + BANCOS_LISTA[0] + ".html", { method: "HEAD", cache: "no-store" });
+      if (r.ok) return pasta;
+    } catch (e) { return PASTAS_POSSIVEIS[0]; }
+  }
+  return null;
+}
+acharPasta().then(pasta => {
+  if (pasta === null) {
+    const barra = document.getElementById("carregando");
+    barra.style.background = "#7c2d12";
+    barra.textContent = "Não encontrei os arquivos banco-*.html. Suba-os na mesma pasta do index.html (ou em uma pasta chamada bancos).";
+    return;
+  }
+  BANCOS_LISTA.forEach(n => abrirBanco(pasta, n));
+  setTimeout(() => iniciar(true), 120000);  // se algum arquivo faltar, abre o site mesmo assim
 });
-setTimeout(() => iniciar(true), 40000);  // se algum arquivo faltar, abre o site mesmo assim
 </script>
 </body>
 </html>
