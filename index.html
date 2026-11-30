@@ -139,30 +139,8 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px 35px;color:var(--muted);
 
 <footer>NIVELAR • Protótipo local. Seus dados ficam armazenados no navegador deste dispositivo.</footer>
 
-<script src="bancos/mecanica-basico-1.js"></script>
-<script src="bancos/cinematica-1.js"></script>
-<script src="bancos/trigonometria-1.js"></script>
-<script src="bancos/funcoes-elementares-1.js"></script>
-<script src="bancos/logaritmos-1.js"></script>
-<script src="bancos/exponencial-1.js"></script>
-<script src="bancos/geometria-analitica-1.js"></script>
-<script src="bancos/mecanica-ampliado-1.js"></script>
-<script src="bancos/mecanica-ampliado-2.js"></script>
-<script src="bancos/mecanica-ampliado-3.js"></script>
-<script src="bancos/pa-pg-1.js"></script>
-<script src="bancos/polinomios-1.js"></script>
-<script src="bancos/dinamica-1.js"></script>
-<script src="bancos/dinamica-2.js"></script>
-<script src="bancos/dinamica-3.js"></script>
-<script src="bancos/funcoes-1.js"></script>
-<script src="bancos/funcoes-2.js"></script>
-<script src="bancos/gravitacao-1.js"></script>
-<script src="bancos/gravitacao-2.js"></script>
-<script src="bancos/mhs-1.js"></script>
-<script src="bancos/mhs-2.js"></script>
-<script src="bancos/qml-1.js"></script>
-<script src="bancos/qml-2.js"></script>
-<script>
+<div id="carregando" style="position:fixed;left:0;right:0;top:0;z-index:9999;padding:10px 16px;background:#1e293b;color:#e2e8f0;font:14px sans-serif;text-align:center">Carregando banco de questões… <b id="carregandoN">0</b>/<span id="carregandoT"></span></div>
+<script type="text/plain" id="appcode">
 // =========================================================================
 // CRONOGRAMA DE NIVELAMENTO (Você pode editar ou adicionar mais semanas aqui!)
 // =========================================================================
@@ -770,6 +748,45 @@ $("addForm").onsubmit = e => {
 
 fillSelects();
 renderHome();
+</script>
+<script>
+// =========================================================================
+// CARREGADOR DOS BANCOS (cada banco é um arquivo .html que o site abre em um iframe escondido)
+// Se você subir os arquivos "banco-*.html" na MESMA pasta do index.html (sem a pasta "bancos"),
+// troque PASTA_BANCOS por "".
+// =========================================================================
+const PASTA_BANCOS = "bancos/";
+const BANCOS_LISTA = ["mecanica-basico-1", "cinematica-1", "trigonometria-1", "funcoes-elementares-1", "logaritmos-1", "exponencial-1", "geometria-analitica-1", "mecanica-ampliado-1", "mecanica-ampliado-2", "mecanica-ampliado-3", "pa-pg-1", "polinomios-1", "dinamica-1", "dinamica-2", "dinamica-3", "funcoes-1", "funcoes-2", "gravitacao-1", "gravitacao-2", "mhs-1", "mhs-2", "qml-1", "qml-2"];
+const recebidos = {};
+let iniciado = false;
+function iniciar(parcial) {
+  if (iniciado) return;
+  iniciado = true;
+  window.BANCOS = {};
+  BANCOS_LISTA.forEach(n => { if (recebidos[n]) window.BANCOS[n] = recebidos[n]; });
+  const barra = document.getElementById("carregando");
+  const faltando = BANCOS_LISTA.filter(n => !recebidos[n]);
+  if (faltando.length) { barra.style.background = "#7c2d12"; barra.textContent = "Atenção: " + faltando.length + " arquivo(s) de questões não carregaram (" + faltando.slice(0, 3).join(", ") + (faltando.length > 3 ? "…" : "") + "). Confira a pasta dos arquivos banco-*.html."; }
+  else barra.remove();
+  const s = document.createElement("script");
+  s.textContent = document.getElementById("appcode").textContent;
+  document.body.appendChild(s);
+}
+window.addEventListener("message", e => {
+  const d = e.data;
+  if (!d || !d.nivelarBanco || !BANCOS_LISTA.includes(d.nivelarBanco) || !Array.isArray(d.itens)) return;
+  recebidos[d.nivelarBanco] = d.itens;
+  document.getElementById("carregandoN").textContent = Object.keys(recebidos).length;
+  if (Object.keys(recebidos).length === BANCOS_LISTA.length) iniciar();
+});
+document.getElementById("carregandoT").textContent = BANCOS_LISTA.length;
+BANCOS_LISTA.forEach(n => {
+  const f = document.createElement("iframe");
+  f.style.display = "none";
+  f.src = PASTA_BANCOS + "banco-" + n + ".html";
+  document.body.appendChild(f);
+});
+setTimeout(() => iniciar(true), 40000);  // se algum arquivo faltar, abre o site mesmo assim
 </script>
 </body>
 </html>
