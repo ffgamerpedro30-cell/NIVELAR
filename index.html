@@ -757,7 +757,7 @@ renderHome();
 // =========================================================================
 // O site procura os arquivos "banco-*.html" sozinho: primeiro na pasta "bancos/", depois na mesma pasta do index.html.
 const PASTAS_POSSIVEIS = ["bancos/", "", "banco/", "Bancos/", "bancos/bancos/"];
-const BANCOS_LISTA = ["mecanica-basico-1", "cinematica-1", "trigonometria-1", "funcoes-elementares-1", "logaritmos-1", "exponencial-1", "geometria-analitica-1", "mecanica-ampliado-1", "mecanica-ampliado-2", "mecanica-ampliado-3", "pa-pg-1", "polinomios-1", "dinamica-1", "dinamica-2", "dinamica-3", "funcoes-1", "funcoes-2", "gravitacao-1", "gravitacao-2", "mhs-1", "mhs-2", "qml-1", "qml-2"];
+const BANCOS_LISTA = ["mecanica-basico-1", "cinematica-1", "trigonometria-1", "funcoes-elementares-1", "logaritmos-1", "exponencial-1", "geometria-analitica-1", "mecanica-ampliado-1", "mecanica-ampliado-2", "mecanica-ampliado-3", "pa-pg-1", "polinomios-1", "dinamica-1", "dinamica-2", "dinamica-3", "funcoes-1", "funcoes-2", "gravitacao-1", "gravitacao-2", "mhs-1", "mhs-2", "qml-1", "qml-2", "calculo-1", "geoesp-1", "geoesp-2", "geoesp-3", "complexos-1", "complexos-2", "quimica-1", "quimica-2", "quimica-3", "quimica-4"];
 const recebidos = {};
 let iniciado = false;
 function iniciar(parcial) {
@@ -767,7 +767,7 @@ function iniciar(parcial) {
   BANCOS_LISTA.forEach(n => { if (recebidos[n]) window.BANCOS[n] = recebidos[n]; });
   const barra = document.getElementById("carregando");
   const faltando = BANCOS_LISTA.filter(n => !recebidos[n]);
-  if (faltando.length) { barra.style.background = "#7c2d12"; barra.textContent = "Atenção: " + faltando.length + " arquivo(s) de questões não carregaram (" + faltando.slice(0, 3).join(", ") + (faltando.length > 3 ? "…" : "") + "). Confira a pasta dos arquivos banco-*.html."; }
+  if (faltando.length) { barra.style.background = "#7c2d12"; barra.textContent = "Atenção: " + faltando.length + " arquivo(s) de questões não carregaram (" + faltando.join(", ") + "). Suba no GitHub os arquivos banco-NOME.html que estão na lista."; }
   else barra.remove();
   const s = document.createElement("script");
   s.textContent = document.getElementById("appcode").textContent;
